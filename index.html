@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pariwisata Labuan Bajo – Open API</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Pariwisata Labuan Bajo</h1>
+    <p class="subtitle">Data dari Wikipedia REST API & Open‑Meteo (tanpa API key)</p>
+
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Cari destinasi (misal: Padar, Pink Beach)..." />
+      <select id="limitSelect" title="Jumlah per halaman">
+        <option value="4" selected>4 / halaman</option>
+        <option value="8">8 / halaman</option>
+        <option value="12">12 / halaman</option>
+      </select>
+      <button id="refreshBtn" class="secondary">Muat Ulang</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid2">
+      <!-- Widget cuaca -->
+      <aside class="weather card">
+        <h2>Cuaca Labuan Bajo</h2>
+        <div id="weatherLoading" class="loading-inline"><div class="spinner"></div> Memuat cuaca…</div>
+        <div id="weatherBox" class="weather-box" hidden>
+          <div class="today">
+            <div>
+              <div class="temp" id="tempNow">—°C</div>
+              <div class="muted" id="weatherSummary">—</div>
+            </div>
+            <div class="muted small" id="weatherMeta">Koordinat: -8.4869, 119.8877</div>
+          </div>
+          <div class="forecast" id="forecastRow"></div>
+          <small class="muted">Sumber: Open‑Meteo</small>
+        </div>
+        <div id="weatherError" class="alert" hidden></div>
+      </aside>
+
+      <!-- Ringkasan kota -->
+      <aside class="about card">
+        <h2>Tentang Labuan Bajo</h2>
+        <p>Labuan Bajo adalah gerbang menuju Taman Nasional Komodo dan pulau‑pulau indah di Nusa Tenggara Timur. Dari menyelam, trekking ke puncak Padar, menikmati Pink Beach, hingga mengunjungi Goa Batu Cermin—semuanya dekat dari sini.</p>
+        <div class="map-embed">
+          <iframe
+            title="Peta Labuan Bajo"
+            width="100%" height="220" frameborder="0" scrolling="no"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=119.850%2C-8.520%2C119.930%2C-8.450&layer=mapnik&marker=-8.4869%2C119.8877">
+          </iframe>
+          <div class="map-links">
+            <a class="muted small" target="_blank" href="https://www.openstreetmap.org/?mlat=-8.4869&mlon=119.8877#map=13/-8.4869/119.8877">Lihat peta lebih besar</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div id="alert" class="alert" hidden></div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <span>Memuat destinasi dari Wikipedia…</span>
+    </div>
+
+    <ul id="list" class="card-list"></ul>
+
+    <nav class="pagination">
+      <button id="prevBtn" disabled>&laquo; Sebelumnya</button>
+      <span id="pageInfo">Halaman 1</span>
+      <button id="nextBtn">Berikutnya &raquo;</button>
+    </nav>
+  </main>
+
+  <!-- Modal detail -->
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" data-close="true" aria-label="Tutup">&times;</button>
+      <h2 id="modalTitle">Detail Destinasi</h2>
+      <article>
+        <img id="detailImg" alt="" />
+        <h3 id="detailTitle"></h3>
+        <p id="detailBody"></p>
+        <div class="links">
+          <a id="detailWiki" class="btn" target="_blank" rel="noopener">Buka Wikipedia</a>
+          <a id="detailMaps" class="btn alt" target="_blank" rel="noopener">Buka Google Maps</a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <small>Contoh oleh M365 Copilot • HTML, CSS & JavaScript • Sumber: Wikipedia REST API & Open‑Meteo</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
